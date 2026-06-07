@@ -1,0 +1,645 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Financial AI by Fadlan</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+</head>
+<body>
+
+<div class="glow-accent"></div>
+
+<div class="toast-container" id="toastContainer"></div>
+
+<div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+
+<div class="app">
+
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-logo">
+      <div class="logo-mark">
+        <div class="logo-icon">💹</div>
+        <div>
+          <div class="logo-text">Financial AI</div>
+          <div class="logo-sub">by Fadlan</div>
+        </div>
+      </div>
+    </div>
+
+    <nav class="sidebar-nav">
+      <div class="nav-section-label">Menu Utama</div>
+
+      <div class="nav-item active" data-page="dashboard">
+        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/>
+          <rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/>
+        </svg>
+        Dashboard
+      </div>
+
+      <div class="nav-item" data-page="transactions">
+        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 2v20M2 12h20"/><circle cx="12" cy="12" r="10"/>
+        </svg>
+        Transaksi
+      </div>
+
+      <div class="nav-item" data-page="portfolio">
+        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/>
+        </svg>
+        Portfolio
+      </div>
+
+      <div class="nav-item" data-page="budget">
+        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2z"/>
+          <path d="M12 6v6l4 2"/>
+        </svg>
+        Budget
+      </div>
+
+      <div class="nav-section-label">Analisis</div>
+
+      <div class="nav-item" data-page="insights">
+        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"/>
+        </svg>
+        AI Insight
+      </div>
+
+      <div class="nav-section-label">Lainnya</div>
+
+      <div class="nav-item" data-page="settings">
+        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="3"/>
+          <path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 010 2.83 2 2 0 01-2.83 0l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 012.83-2.83l.06.06A1.65 1.65 0 009 4.68a1.65 1.65 0 001-1.51V3a2 2 0 014 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 2.83l-.06.06A1.65 1.65 0 0019.4 9a1.65 1.65 0 001.51 1H21a2 2 0 010 4h-.09a1.65 1.65 0 00-1.51 1z"/>
+        </svg>
+        Settings
+      </div>
+    </nav>
+
+    <div class="sidebar-footer">
+      <div class="sidebar-user">
+        <div class="user-avatar">F</div>
+        <div>
+          <div class="user-name">Fadlan</div>
+          <div class="user-role">Personal Finance</div>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <div class="main">
+
+    <header class="topbar">
+      <div class="flex items-center gap-10">
+        <button class="mobile-menu-btn" id="mobileMenuBtn">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/>
+          </svg>
+        </button>
+        <div class="topbar-left">
+          <div class="topbar-greeting">Welcome Back, Fadlan 👋</div>
+          <div class="topbar-sub">AI Personal Finance &amp; Portfolio Management</div>
+        </div>
+      </div>
+      <div class="topbar-right">
+        <span class="topbar-date" id="topbar-date">—</span>
+        <div class="flex items-center gap-6">
+          <div class="live-dot"></div>
+          <span style="font-size:11px;color:var(--text-muted)">Live</span>
+        </div>
+      </div>
+    </header>
+
+    <div class="page-content">
+
+      <div class="page active" id="page-dashboard">
+
+        <div class="stats-grid">
+          <div class="stat-card emerald animate-in">
+            <div class="stat-icon emerald">💰</div>
+            <div class="stat-label">Total Balance</div>
+            <div class="stat-value" id="stat-balance">Rp0</div>
+            <div class="stat-change"><span>Semua rekening</span></div>
+          </div>
+          <div class="stat-card emerald animate-in">
+            <div class="stat-icon emerald">📈</div>
+            <div class="stat-label">Monthly Income</div>
+            <div class="stat-value" id="stat-income">Rp0</div>
+            <div class="stat-change">Bulan ini</div>
+          </div>
+          <div class="stat-card red animate-in">
+            <div class="stat-icon red">📉</div>
+            <div class="stat-label">Monthly Expense</div>
+            <div class="stat-value" id="stat-expense">Rp0</div>
+            <div class="stat-change">Bulan ini</div>
+          </div>
+          <div class="stat-card blue animate-in">
+            <div class="stat-icon blue">🏦</div>
+            <div class="stat-label">Net Worth</div>
+            <div class="stat-value" id="stat-networth">Rp0</div>
+            <div class="stat-change">Termasuk portfolio</div>
+          </div>
+        </div>
+
+        <div class="grid-main gap-16" style="gap:16px;margin-bottom:16px">
+
+          <div class="card">
+            <div class="flex items-center justify-between mb-16">
+              <div>
+                <div class="section-title" style="font-size:15px">Cash Flow</div>
+                <div class="section-sub">6 bulan terakhir</div>
+              </div>
+              <div class="flex gap-6">
+                <div class="live-dot"></div>
+              </div>
+            </div>
+            <div class="chart-container" style="height:200px;position:relative">
+              <canvas id="dashChart"></canvas>
+              <div class="chart-empty-overlay" id="dashChartEmpty" style="display:flex">
+                <div class="empty-icon" style="font-size:24px;width:52px;height:52px;margin-bottom:12px">📊</div>
+                <div class="empty-title" style="font-size:13px">Belum ada data grafik</div>
+                <div class="empty-sub" style="font-size:11px">Tambahkan transaksi untuk melihat cash flow</div>
+              </div>
+            </div>
+          </div>
+
+          <div style="display:flex;flex-direction:column;gap:16px">
+            <div class="card">
+              <div class="section-title" style="font-size:14px;margin-bottom:16px">Financial Health Score</div>
+              <div style="display:flex;align-items:center;gap:20px">
+                <div class="score-ring">
+                  <svg viewBox="0 0 100 100">
+                    <g id="health-score-ring">
+                      <circle cx="50" cy="50" r="38" fill="none" stroke="rgba(255,255,255,0.06)" stroke-width="6"/>
+                    </g>
+                  </svg>
+                  <div class="score-ring-value">
+                    <div class="score-number" id="health-score-val">0</div>
+                    <div class="score-label-sm">/100</div>
+                  </div>
+                </div>
+                <div class="health-indicators" id="health-indicators">
+                  <div class="health-item">
+                    <div class="health-dot" style="background:var(--text-muted)"></div>
+                    <span class="health-name">Saving Rate</span>
+                    <span class="health-val">—</span>
+                  </div>
+                  <div class="health-item">
+                    <div class="health-dot" style="background:var(--text-muted)"></div>
+                    <span class="health-name">Dana Darurat</span>
+                    <span class="health-val">—</span>
+                  </div>
+                  <div class="health-item">
+                    <div class="health-dot" style="background:var(--text-muted)"></div>
+                    <span class="health-name">Investasi</span>
+                    <span class="health-val">—</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div id="ai-insight-dash">
+              <div class="insight-card ai-primary">
+                <div class="insight-card-header">
+                  <span class="insight-badge">✨ AI Insight</span>
+                </div>
+                <div class="insight-title">Belum cukup data untuk analisis AI.</div>
+                <div class="insight-text mt-8">Tambahkan transaksi untuk mendapatkan rekomendasi.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card mb-16" style="margin-bottom:16px">
+          <div class="flex items-center justify-between mb-16">
+            <div>
+              <div class="section-title" style="font-size:15px">Rekening & E-Wallet</div>
+              <div class="section-sub">Saldo aktif saat ini</div>
+            </div>
+          </div>
+          <div class="wallet-grid" id="wallet-list">
+            </div>
+        </div>
+
+        <div class="card">
+          <div class="flex items-center justify-between mb-16">
+            <div>
+              <div class="section-title" style="font-size:15px">Transaksi Terbaru</div>
+              <div class="section-sub">5 transaksi terakhir</div>
+            </div>
+            <button class="btn btn-secondary btn-sm" onclick="navigate('transactions')">Lihat Semua →</button>
+          </div>
+          <div class="table-wrap">
+            <table class="data-table" style="width:100%">
+              <thead>
+                <tr>
+                  <th>Tanggal</th>
+                  <th>Kategori</th>
+                  <th>Deskripsi</th>
+                  <th style="text-align:right">Nominal</th>
+                </tr>
+              </thead>
+              <tbody id="recent-txn-list">
+                <tr>
+                  <td colspan="4">
+                    <div class="empty-state" style="padding:32px 0">
+                      <div class="empty-icon">💳</div>
+                      <div class="empty-title">Belum ada transaksi</div>
+                      <div class="empty-sub">Mulai catat keuangan Anda</div>
+                    </div>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div><div class="page" id="page-transactions">
+        <div class="section-header mb-20">
+          <div>
+            <div class="section-title">Transaksi</div>
+            <div class="section-sub">Catat dan kelola semua transaksi keuangan</div>
+          </div>
+          <button class="btn btn-primary" onclick="openAddTransaction()">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            Tambah
+          </button>
+        </div>
+
+        <div class="card mb-16" style="margin-bottom:16px">
+          <div class="flex items-center gap-8 mb-12">
+            <span style="font-size:16px">🤖</span>
+            <div>
+              <div style="font-size:13px;font-weight:600;color:var(--text-primary)">Input Cepat AI</div>
+              <div style="font-size:11px;color:var(--text-muted)">Ketik transaksi dengan bahasa natural</div>
+            </div>
+          </div>
+          <div class="ai-input-wrap">
+            <span class="ai-input-icon">⚡</span>
+            <input type="text" class="ai-input" id="ai-text-input"
+              placeholder='Contoh: "beli sate 15 ribu pakai mandiri" atau "gaji 5 juta ke bca"…'>
+            <div class="ai-input-actions">
+              <button class="btn btn-secondary btn-sm btn-icon" id="btn-voice" title="Voice Input" onclick="startVoiceInput()">🎙️</button>
+              <button class="btn btn-primary btn-sm" onclick="handleAIInput()">Parse →</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Tanggal</th>
+                  <th>Sumber Dana</th>
+                  <th>Kategori</th>
+                  <th>Deskripsi</th>
+                  <th style="text-align:right">Nominal</th>
+                  <th>Tipe</th>
+                  <th>Aksi</th>
+                </tr>
+              </thead>
+              <tbody id="txn-table-body"></tbody>
+            </table>
+            <div id="txn-empty" class="empty-state">
+              <div class="empty-icon">💳</div>
+              <div class="empty-title">Belum ada transaksi</div>
+              <div class="empty-sub">Mulai catat keuangan Anda dengan menambahkan transaksi pertama</div>
+              <button class="btn btn-primary mt-16" style="margin-top:16px" onclick="openAddTransaction()">+ Tambah Transaksi</button>
+            </div>
+          </div>
+        </div>
+      </div><div class="page" id="page-portfolio">
+        <div class="section-header mb-20">
+          <div>
+            <div class="section-title">Portfolio Investasi</div>
+            <div class="section-sub">Kelola dan pantau aset investasi Anda</div>
+          </div>
+          <button class="btn btn-primary" onclick="openAddPortfolio()">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            Tambah Aset
+          </button>
+        </div>
+
+        <div class="stats-grid" style="grid-template-columns:repeat(3,1fr);margin-bottom:16px">
+          <div class="stat-card blue">
+            <div class="stat-icon blue">💼</div>
+            <div class="stat-label">Total Nilai</div>
+            <div class="stat-value" id="pf-total-value">Rp0</div>
+          </div>
+          <div class="stat-card emerald">
+            <div class="stat-icon emerald">📈</div>
+            <div class="stat-label">Profit/Loss</div>
+            <div class="stat-value" id="pf-total-pnl">Rp0</div>
+            <div class="stat-change" id="pf-total-pct">+0%</div>
+          </div>
+          <div class="stat-card amber">
+            <div class="stat-icon amber">🏆</div>
+            <div class="stat-label">Jumlah Aset</div>
+            <div class="stat-value" id="pf-asset-count">0</div>
+          </div>
+        </div>
+
+        <div class="portfolio-grid" id="portfolio-grid"></div>
+
+        <div id="portfolio-empty" class="card" style="display:flex">
+          <div class="empty-state" style="width:100%">
+            <div class="empty-icon" style="font-size:28px;width:64px;height:64px">📊</div>
+            <div class="empty-title">Belum ada portfolio investasi.</div>
+            <div class="empty-sub">Tambahkan aset pertama Anda — saham, crypto, emas, atau reksa dana</div>
+            <button class="btn btn-primary mt-16" style="margin-top:16px" onclick="openAddPortfolio()">+ Tambah Aset</button>
+          </div>
+        </div>
+      </div><div class="page" id="page-budget">
+        <div class="section-header mb-20">
+          <div>
+            <div class="section-title">Budget Management</div>
+            <div class="section-sub">Atur dan pantau anggaran bulanan Anda</div>
+          </div>
+          <button class="btn btn-primary" onclick="openAddBudget()">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            Tambah Budget
+          </button>
+        </div>
+
+        <div style="display:flex;flex-direction:column;gap:12px" id="budget-list"></div>
+
+        <div id="budget-empty" class="card" style="display:flex">
+          <div class="empty-state" style="width:100%">
+            <div class="empty-icon" style="font-size:28px;width:64px;height:64px">💸</div>
+            <div class="empty-title">Belum ada budget.</div>
+            <div class="empty-sub">Tambahkan budget pertama Anda untuk memantau pengeluaran</div>
+            <button class="btn btn-primary mt-16" style="margin-top:16px" onclick="openAddBudget()">+ Tambah Budget</button>
+          </div>
+        </div>
+      </div><div class="page" id="page-insights">
+        <div class="section-header mb-20">
+          <div>
+            <div class="section-title">AI Insight</div>
+            <div class="section-sub">Analisis keuangan berbasis kecerdasan buatan</div>
+          </div>
+          <span class="badge badge-emerald" style="padding:6px 12px;font-size:12px">✨ AI Powered</span>
+        </div>
+        <div id="insights-content"></div>
+      </div><div class="page" id="page-settings">
+        <div class="section-header mb-20">
+          <div>
+            <div class="section-title">Settings</div>
+            <div class="section-sub">Konfigurasi dan preferensi aplikasi</div>
+          </div>
+        </div>
+
+        <div style="max-width:600px;display:flex;flex-direction:column;gap:16px">
+
+          <div class="card settings-section">
+            <div style="font-size:13px;font-weight:700;color:var(--text-secondary);text-transform:uppercase;letter-spacing:.8px;margin-bottom:4px">Profil</div>
+            <div class="settings-row">
+              <div>
+                <div class="settings-name">Nama</div>
+                <div class="settings-desc">Nama tampilan pada dashboard</div>
+              </div>
+              <div style="font-size:13px;color:var(--text-secondary);font-weight:500">Fadlan</div>
+            </div>
+            <div class="settings-row">
+              <div>
+                <div class="settings-name">Mata Uang</div>
+                <div class="settings-desc">Mata uang yang digunakan</div>
+              </div>
+              <div style="font-size:13px;color:var(--text-secondary);font-weight:500">IDR (Rp)</div>
+            </div>
+          </div>
+
+          <div class="card settings-section">
+            <div style="font-size:13px;font-weight:700;color:var(--text-secondary);text-transform:uppercase;letter-spacing:.8px;margin-bottom:4px">Tampilan</div>
+            <div class="settings-row">
+              <div>
+                <div class="settings-name">Dark Mode</div>
+                <div class="settings-desc">Mode gelap aktif secara default</div>
+              </div>
+              <div class="toggle-wrap">
+                <input type="checkbox" class="toggle-input" id="toggle-dark" checked>
+                <label class="toggle-label" for="toggle-dark"></label>
+              </div>
+            </div>
+            <div class="settings-row">
+              <div>
+                <div class="settings-name">Animasi</div>
+                <div class="settings-desc">Animasi dan transisi UI</div>
+              </div>
+              <div class="toggle-wrap">
+                <input type="checkbox" class="toggle-input" id="toggle-anim" checked>
+                <label class="toggle-label" for="toggle-anim"></label>
+              </div>
+            </div>
+          </div>
+
+          <div class="card settings-section">
+            <div style="font-size:13px;font-weight:700;color:var(--text-secondary);text-transform:uppercase;letter-spacing:.8px;margin-bottom:4px">Notifikasi AI</div>
+            <div class="settings-row">
+              <div>
+                <div class="settings-name">Budget Warning</div>
+                <div class="settings-desc">Peringatan saat budget hampir habis</div>
+              </div>
+              <div class="toggle-wrap">
+                <input type="checkbox" class="toggle-input" id="toggle-warn" checked>
+                <label class="toggle-label" for="toggle-warn"></label>
+              </div>
+            </div>
+            <div class="settings-row">
+              <div>
+                <div class="settings-name">Monthly Report</div>
+                <div class="settings-desc">Laporan evaluasi bulanan</div>
+              </div>
+              <div class="toggle-wrap">
+                <input type="checkbox" class="toggle-input" id="toggle-report" checked>
+                <label class="toggle-label" for="toggle-report"></label>
+              </div>
+            </div>
+          </div>
+
+          <div class="card settings-section">
+            <div style="font-size:13px;font-weight:700;color:var(--text-secondary);text-transform:uppercase;letter-spacing:.8px;margin-bottom:4px">Data</div>
+            <div class="settings-row">
+              <div>
+                <div class="settings-name">Hapus Semua Data</div>
+                <div class="settings-desc">Reset seluruh data aplikasi. Tidak dapat dibatalkan.</div>
+              </div>
+              <button class="btn btn-danger btn-sm" onclick="clearAllData()">🗑️ Reset Data</button>
+            </div>
+          </div>
+
+          <div style="text-align:center;padding:20px;color:var(--text-muted);font-size:12px">
+            Financial AI by Fadlan © 2026<br>
+            <span style="font-size:11px;opacity:.6">v1.0.0 · Powered by AI</span>
+          </div>
+        </div>
+      </div></div><footer style="padding:16px 28px;border-top:1px solid var(--border);text-align:center;color:var(--text-muted);font-size:12px">
+      Financial AI by Fadlan © 2026 &nbsp;·&nbsp; AI Personal Finance &amp; Portfolio Management
+    </footer>
+
+  </div></div><button class="fab" id="fab" title="Tambah">
+  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+</button>
+
+
+<div class="modal-overlay" id="txnModal">
+  <div class="modal">
+    <div class="modal-header">
+      <div class="modal-title" id="txnModalTitle">Tambah Transaksi</div>
+      <div class="modal-close" onclick="closeModal('txnModal')">✕</div>
+    </div>
+
+    <div class="form-row" style="margin-bottom:16px;">
+      <div class="form-group" style="margin-bottom:0;">
+        <label class="form-label">Tipe Transaksi</label>
+        <select class="form-select" id="txn-type">
+          <option value="expense">💸 Pengeluaran</option>
+          <option value="income">💰 Pemasukan</option>
+        </select>
+      </div>
+      <div class="form-group" style="margin-bottom:0;">
+        <label class="form-label">Sumber Dana</label>
+        <select class="form-select" id="txn-wallet">
+          <option value="mandiri">🏦 Mandiri</option>
+          <option value="seabank">🏦 SeaBank</option>
+          <option value="jago">🏦 Bank Jago</option>
+          <option value="dana">📱 DANA</option>
+          <option value="gopay">📱 GoPay</option>
+          <option value="cash">💵 Tunai / Lainnya</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">Kategori</label>
+      <select class="form-select" id="txn-category">
+        <option value="makanan">🍜 Makanan</option>
+        <option value="transport">🚗 Transport</option>
+        <option value="belanja">🛍️ Belanja</option>
+        <option value="hiburan">🎮 Hiburan</option>
+        <option value="kesehatan">💊 Kesehatan</option>
+        <option value="tagihan">📋 Tagihan</option>
+        <option value="pendidikan">📚 Pendidikan</option>
+        <option value="investasi">📈 Investasi</option>
+        <option value="gaji">💰 Gaji</option>
+        <option value="freelance">💻 Freelance</option>
+        <option value="lainnya">📦 Lainnya</option>
+      </select>
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">Deskripsi</label>
+      <input type="text" class="form-input" id="txn-desc" placeholder="Contoh: Makan siang di warteg...">
+    </div>
+
+    <div class="form-row">
+      <div class="form-group">
+        <label class="form-label">Nominal (Rp)</label>
+        <input type="number" class="form-input" id="txn-amount" placeholder="0" min="0">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Tanggal</label>
+        <input type="date" class="form-input" id="txn-date">
+      </div>
+    </div>
+
+    <div style="display:flex;gap:10px;margin-top:4px">
+      <button class="btn btn-secondary w-full" onclick="closeModal('txnModal')" style="flex:1">Batal</button>
+      <button class="btn btn-primary w-full" onclick="saveTransaction()" style="flex:2">Simpan Transaksi</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="budgetModal">
+  <div class="modal">
+    <div class="modal-header">
+      <div class="modal-title" id="budgetModalTitle">Tambah Budget</div>
+      <div class="modal-close" onclick="closeModal('budgetModal')">✕</div>
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">Nama Budget (opsional)</label>
+      <input type="text" class="form-input" id="budget-name-input" placeholder="Contoh: Makan Siang Kantor...">
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">Kategori</label>
+      <select class="form-select" id="budget-category">
+        <option value="makanan">🍜 Makanan</option>
+        <option value="transport">🚗 Transport</option>
+        <option value="belanja">🛍️ Belanja</option>
+        <option value="hiburan">🎮 Hiburan</option>
+        <option value="kesehatan">💊 Kesehatan</option>
+        <option value="tagihan">📋 Tagihan</option>
+        <option value="pendidikan">📚 Pendidikan</option>
+        <option value="lainnya">📦 Lainnya</option>
+      </select>
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">Limit Budget (Rp)</label>
+      <input type="number" class="form-input" id="budget-limit" placeholder="Contoh: 1000000" min="0">
+    </div>
+
+    <div style="display:flex;gap:10px;margin-top:4px">
+      <button class="btn btn-secondary" onclick="closeModal('budgetModal')" style="flex:1">Batal</button>
+      <button class="btn btn-primary" onclick="saveBudget()" style="flex:2">Simpan Budget</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="pfModal">
+  <div class="modal">
+    <div class="modal-header">
+      <div class="modal-title" id="pfModalTitle">Tambah Aset</div>
+      <div class="modal-close" onclick="closeModal('pfModal')">✕</div>
+    </div>
+
+    <div class="form-row">
+      <div class="form-group">
+        <label class="form-label">Nama Aset</label>
+        <input type="text" class="form-input" id="pf-name" placeholder="Contoh: BBCA, BTC, Emas...">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Jenis Aset</label>
+        <select class="form-select" id="pf-type">
+          <option value="saham">📈 Saham</option>
+          <option value="crypto">₿ Crypto</option>
+          <option value="emas">🥇 Emas</option>
+          <option value="reksa">📊 Reksa Dana</option>
+          <option value="cash">💵 Cash</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="form-row">
+      <div class="form-group">
+        <label class="form-label">Jumlah (Lembar/Lot/Unit)</label>
+        <input type="number" class="form-input" id="pf-quantity" placeholder="0" min="0" step="any">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Harga Rata-rata (per unit) (Rp)</label>
+        <input type="number" class="form-input" id="pf-avg-price" placeholder="0" min="0">
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">Harga Saat Ini (per unit) (Rp)</label>
+      <input type="number" class="form-input" id="pf-current-price" placeholder="0" min="0">
+    </div>
+
+    <div style="display:flex;gap:10px;margin-top:4px">
+      <button class="btn btn-secondary" onclick="closeModal('pfModal')" style="flex:1">Batal</button>
+      <button class="btn btn-primary" onclick="savePortfolio()" style="flex:2">Simpan Aset</button>
+    </div>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
